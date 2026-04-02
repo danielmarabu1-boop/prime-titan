@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PRIME_TITAN_FINAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Space Mono', monospace; }
+        body, html { 
+            background: #000; color: #fff; height: 100vh; width: 100vw; 
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+        }
+
+        .project-frame {
+            width: 100%; height: 100%; max-width: 450px; max-height: 850px;
+            padding: 50px 35px; border: 1px solid #111; border-radius: 45px;
+            background: radial-gradient(circle at top, #080808 0%, #000 100%);
+            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative; box-shadow: 0 50px 100px rgba(0,0,0,1);
+        }
+
+        .header { text-align: left; }
+        .tag { font-size: 0.6rem; color: #333; letter-spacing: 3px; }
+        .name { font-size: 3.5rem; font-weight: 700; letter-spacing: -3px; margin-top: 5px; }
+
+        /* THE PIC: Centered, Circle, Visible */
+        .avatar-container {
+            width: 160px; height: 160px; margin: 0 auto;
+            border-radius: 50%; padding: 5px;
+            background: linear-gradient(135deg, #222, #050505);
+            box-shadow: 0 0 40px rgba(255,255,255,0.02);
+        }
+        .avatar-inner {
+            width: 100%; height: 100%; border-radius: 50%;
+            overflow: hidden; border: 2px solid #000;
+        }
+        .avatar-inner img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(1) contrast(1.1); transition: 1s ease;
+        }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .stat-card { background: rgba(255,255,255,0.02); padding: 20px; border-radius: 20px; border: 1px solid #111; }
+        .s-label { font-size: 0.5rem; color: #333; display: block; margin-bottom: 5px; }
+        .s-value { font-size: 1rem; color: #888; font-weight: 700; }
+
+        /* The Explosion Button */
+        #btn-trigger {
+            background: #fff; color: #000; padding: 25px; border-radius: 25px;
+            font-weight: 700; letter-spacing: 4px; border: none; cursor: pointer;
+            width: 100%; transition: 0.3s;
+        }
+
+        #reveal-screen { display: none; text-align: center; animation: boom 0.6s cubic-bezier(0.17, 0.67, 0.83, 0.67); }
+        @keyframes boom { 
+            0% { transform: scale(0.5); opacity: 0; filter: blur(20px); }
+            50% { transform: scale(1.1); filter: blur(0px); }
+            100% { transform: scale(1); }
+        }
+
+        .final-msg { font-size: 1.8rem; font-weight: 700; color: #fff; line-height: 1.2; }
+        .footer { display: flex; justify-content: space-between; font-size: 0.5rem; color: #222; letter-spacing: 4px; }
+    </style>
+</head>
+<body onclick="initAudio()">
+
+    <div class="project-frame">
+        <div class="header">
+            <span class="tag">SUBJECT_PRIMED_ALV</span>
+            <h1 class="name">ALVAN</h1>
+        </div>
+
+        <div class="avatar-container">
+            <div class="avatar-inner">
+                <img src="https://i.ibb.co/nMc0vMMm/image.png" id="subject-img">
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><span class="s-label">TIER</span><span class="s-value">PRIME</span></div>
+            <div class="stat-card"><span class="s-label">CLASS</span><span class="s-value">TITAN</span></div>
+        </div>
+
+        <div id="action-layer">
+            <button id="btn-trigger" onclick="explode()">INITIALIZE</button>
+        </div>
+
+        <div id="reveal-screen">
+            <p class="final-msg">ACCESS UNLOCKED.<br>HAPPY BIRTHDAY<br><span style="text-shadow: 0 0 20px #fff;">TITAN</span></p>
+            <div style="font-size: 4rem; margin-top: 15px;">🎂🐐🔥</div>
+        </div>
+
+        <div class="footer"><span>V28_PRIME</span><span>DANIEL_SYSTEMS</span></div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+    let audioCtx;
+    function initAudio() {
+        if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    function explode() {
+        // 1. SOUND ENGINE: SEISMIC EXPLOSION
+        if(audioCtx) {
+            // Bass Drop
+            let osc1 = audioCtx.createOscillator();
+            let g1 = audioCtx.createGain();
+            osc1.type = 'sine'; osc1.frequency.setValueAtTime(150, audioCtx.currentTime);
+            osc1.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.5);
+            g1.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            g1.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.5);
+            osc1.connect(g1); g1.connect(audioCtx.destination);
+            
+            // Digital Debris (High frequency crackle)
+            let osc2 = audioCtx.createOscillator();
+            let g2 = audioCtx.createGain();
+            osc2.type = 'sawtooth'; osc2.frequency.setValueAtTime(800, audioCtx.currentTime);
+            g2.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            g2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+            osc2.connect(g2); g2.connect(audioCtx.destination);
+
+            osc1.start(); osc2.start();
+            osc1.stop(audioCtx.currentTime + 0.5); osc2.stop(audioCtx.currentTime + 0.3);
+        }
+
+        // 2. VISUAL SWAP
+        document.getElementById('action-layer').style.display = 'none';
+        document.getElementById('reveal-screen').style.display = 'block';
+        document.getElementById('subject-img').style.filter = 'grayscale(0) brightness(1.2)';
+        
+        // 3. CONFETTI CANNON
+        confetti({
+            particleCount: 250,
+            spread: 120,
+            origin: { y: 0.6 },
+            colors: ['#ffffff', '#ff0000', '#333333'],
+            ticks: 300
+        });
+    }
+</script>
+</body>
+</html>
